@@ -15,5 +15,8 @@ echo '📦 Installing Nix packages, building, and activating initial system conf
 # URL-encode spaces so Nix parses the path as a valid flake URI.
 sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake "path:${SCRIPT_DIR// /%20}#haga"
 
+echo '📦 Removing the Nix version added by the Lix installer.' && sleep 1
+sudo nix profile remove lix
+
 echo '💾 Reloading shell to apply new environment.' && sleep 1
 exec zsh
