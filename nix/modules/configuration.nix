@@ -45,6 +45,7 @@
     onActivation = {
       autoUpdate = true;
       cleanup = "zap";
+      extraEnv.HOMEBREW_NO_ASK = "1";
       upgrade = true;
     };
   };
