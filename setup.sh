@@ -1,7 +1,15 @@
 #!/bin/zsh
 set -euo pipefail
 
-SCRIPT_DIR="${0:A:h}"
+ARCHIVE_NAME="main.tar.gz"
+ARCHIVE_URL="https://github.com/AndreasNasman/.config/archive/refs/heads/$ARCHIVE_NAME"
+TEMPORARY_DIRECTORY="$(mktemp --directory)"
+
+echo '📥 Downloading configuration archive.' && sleep 1
+curl --fail --location --show-error --silent "$ARCHIVE_URL" --output "$TEMPORARY_DIRECTORY/$ARCHIVE_NAME"
+
+echo '📂 Extracting archive.' && sleep 1
+tar --extract --gzip --file "$TEMPORARY_DIRECTORY/$ARCHIVE_NAME" --directory "$TEMPORARY_DIRECTORY" --strip-components 1
 
 # https://github.com/nix-darwin/nix-darwin#prerequisites
 # https://lix.systems/install/#on-any-other-linuxmacos-system
@@ -14,10 +22,13 @@ echo '💾 Sourcing Nix as instructed in the Nix install output.' && sleep 1
 # https://github.com/nix-darwin/nix-darwin#step-2-installing-nix-darwin
 echo '📦 Installing Nix packages, building, and activating initial system configuration. This step may take a while.' && sleep 1
 # URL-encode spaces so Nix parses the path as a valid flake URI.
-sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake "path:${SCRIPT_DIR// /%20}/nix#haga"
+sudo nix run nix-darwin/master#darwin-rebuild -- switch --flake "path:${TEMPORARY_DIRECTORY// /%20}/nix#haga"
 
 echo '📦 Removing the Nix version added by the Lix installer.' && sleep 1
 sudo nix profile remove lix
+
+echo '🧹 Cleaning up temporary directory.' && sleep 1
+rm -rf "$TEMPORARY_DIRECTORY"
 
 echo '💾 Reloading shell to apply new environment.' && sleep 1
 exec zsh
