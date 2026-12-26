@@ -5,7 +5,7 @@ SCRIPT_DIR="${0:A:h}"
 # https://github.com/nix-darwin/nix-darwin#prerequisites
 # https://lix.systems/install/#on-any-other-linuxmacos-system
 echo '📦 Installing Nix using the Lix installer as recommended in the nix-darwin documentation.' && sleep 1
-curl -sSf -L https://install.lix.systems/lix | sh -s -- install
+curl -sSf -L https://install.lix.systems/lix | sh -s -- install --no-confirm
 
 echo '💾 Sourcing Nix as instructed in the Nix install output.' && sleep 1
 . /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
