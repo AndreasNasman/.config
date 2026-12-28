@@ -8,10 +8,27 @@
   ...
 }:
 {
+  homebrew = {
+    casks = [
+      "raycast"
+    ];
+
+    enable = true;
+
+    onActivation = {
+      autoUpdate = true;
+      cleanup = "zap";
+      extraEnv.HOMEBREW_NO_ASK = "1";
+      upgrade = true;
+    };
+  };
+
   nix = {
     package = pkgs.lix;
     settings.experimental-features = "nix-command flakes";
   };
+
+  nixpkgs.hostPlatform = "aarch64-darwin";
 
   system = {
     configurationRevision = inputs.self.rev or inputs.self.dirtyRev or null;
@@ -20,21 +37,6 @@
     stateVersion = 7;
   };
 
-  nixpkgs.hostPlatform = "aarch64-darwin";
-
   # Necessary for using Home Manager.
   users.users.${user}.home = "/Users/${user}";
-
-  homebrew = {
-    enable = true;
-    casks = [
-      "raycast"
-    ];
-    onActivation = {
-      autoUpdate = true;
-      cleanup = "zap";
-      extraEnv.HOMEBREW_NO_ASK = "1";
-      upgrade = true;
-    };
-  };
 }

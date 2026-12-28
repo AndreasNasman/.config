@@ -12,15 +12,20 @@
     inputs.home-manager.darwinModules.home-manager
   ];
 
-  home-manager.useGlobalPkgs = true;
-  home-manager.useUserPackages = true;
-  home-manager.users.${user} = { config, pkgs, ... }: {
-    home.stateVersion = "26.05";
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
 
-    home.packages = [
-      pkgs.delta
-      pkgs.nixfmt
-      pkgs.vim
-    ];
+    users.${user} = { config, pkgs, ... }: {
+      home = {
+        packages = [
+          pkgs.delta
+          pkgs.nixfmt
+          pkgs.vim
+        ];
+
+        stateVersion = "26.05";
+      };
+    };
   };
 }
