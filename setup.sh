@@ -35,11 +35,9 @@ rm -rf "$TEMPORARY_DIRECTORY"
 
 if xcode-select --print-path &>/dev/null; then
 	echo '🔧 Command Line Tools are installed.' && sleep 1
+	echo '✅ Done. Start a new terminal session (such as a new tab) to apply the new environment.' && sleep 1
 	# 'TODO: Add further instructions.'
 else
 	echo '🔧 Command Line Tools are not installed yet. Finish the open installer dialog, or run `xcode-select --install` later.' && sleep 1
 	# 'TODO: Add further instructions.'
 fi
-
-echo '💾 Reloading shell to apply new environment.' && sleep 1
-exec zsh
