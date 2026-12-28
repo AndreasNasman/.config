@@ -5,7 +5,7 @@ ARCHIVE_NAME="main.tar.gz"
 ARCHIVE_URL="https://github.com/AndreasNasman/.config/archive/refs/heads/$ARCHIVE_NAME"
 TEMPORARY_DIRECTORY="$(mktemp --directory)"
 
-echo '🛠️ Opening Command Line Tools installer dialog (required, e.g., for building Homebrew formulae from source).' && sleep 1
+echo '🔧 Opening Command Line Tools installer dialog (required, e.g., for building Homebrew formulae from source).' && sleep 1
 xcode-select --install
 
 echo '📥 Downloading configuration archive.' && sleep 1
@@ -34,10 +34,10 @@ echo '🧹 Cleaning up temporary directory.' && sleep 1
 rm -rf "$TEMPORARY_DIRECTORY"
 
 if xcode-select --print-path &>/dev/null; then
-	echo '🛠️ Command Line Tools are installed.' && sleep 1
+	echo '🔧 Command Line Tools are installed.' && sleep 1
 	# 'TODO: Add further instructions.'
 else
-	echo '🛠️ Command Line Tools are not installed yet. Finish the open installer dialog, or run `xcode-select --install` later.' && sleep 1
+	echo '🔧 Command Line Tools are not installed yet. Finish the open installer dialog, or run `xcode-select --install` later.' && sleep 1
 	# 'TODO: Add further instructions.'
 fi
 
