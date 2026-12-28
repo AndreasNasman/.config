@@ -16,7 +16,7 @@
     useGlobalPkgs = true;
     useUserPackages = true;
 
-    users.${user} = { config, pkgs, ... }: {
+    users.${user} = { pkgs, ... }: {
       home = {
         packages = [
           pkgs.delta
