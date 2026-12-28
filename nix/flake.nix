@@ -1,5 +1,6 @@
 # Configuration derived from:
 # `nix flake init --template nix-darwin/master`
+# https://github.com/nix-darwin/nix-darwin/blob/2f904fcb274fc2a2e3b297779c995e099ec3375e/modules/examples/flake/flake.nix
 {
   inputs = {
     home-manager.url = "github:nix-community/home-manager";
